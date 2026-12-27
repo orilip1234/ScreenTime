@@ -26,6 +26,9 @@ public final class Smoke {
     a.event(ActivityTotals.Kind.RESUME,"c","z",800);
     a.screen(false,900);
     check(a.finish().equals(Map.of("a",200L,"b",200L,"c",100L)),"non-overlap and lock");
+    check(new ChromeCoverage(10000L,4000L).unattributedMs.equals(6000L),"Chrome remainder");
+    check(new ChromeCoverage(1000L,2000L).inconsistent,"coverage mismatch");
+    check(new ChromeCoverage(null,2000L).unattributedMs==null,"missing app total");
     System.out.println("Tracking engine smoke tests passed");
   }
 }

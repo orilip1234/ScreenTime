@@ -7,6 +7,16 @@ import java.util.Map;
 import static org.junit.Assert.*;
 
 public class TrackingTest {
+    @Test public void chromeCoverageIsNotAddedToAppTime() {
+        ChromeCoverage normal = new ChromeCoverage(10000L, 4000L);
+        assertEquals(Long.valueOf(6000), normal.unattributedMs);
+        assertFalse(normal.inconsistent);
+        ChromeCoverage missing = new ChromeCoverage(null, 4000L);
+        assertNull(missing.unattributedMs);
+        ChromeCoverage inconsistent = new ChromeCoverage(2000L, 3000L);
+        assertTrue(inconsistent.inconsistent);
+        assertNull(inconsistent.unattributedMs);
+    }
     @Test public void domainOnly() {
         assertEquals("www.example.com", DomainParser.fromAddress("https://www.Example.com/private?token=secret"));
         assertEquals("example.com", DomainParser.fromAddress("example.com/news"));

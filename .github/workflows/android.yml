@@ -1,6 +1,7 @@
 name: Android build
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,10 +19,31 @@ jobs:
           gradle-version: '8.9'
       - name: Verify preinstalled Android SDK
         run: test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+      - name: Prepare optional personal signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.SCREENTIME_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.SCREENTIME_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            umask 077
+            printf '%s' "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/screentime-personal.p12"
+            echo "SCREENTIME_KEYSTORE_PATH=$RUNNER_TEMP/screentime-personal.p12" >> "$GITHUB_ENV"
+            echo "ARTIFACT_NAME=ScreenTime-personal" >> "$GITHUB_ENV"
+          elif [ -n "$KEYSTORE_B64" ] || [ -n "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Both personal signing secrets are required."
+            exit 1
+          else
+            echo "ARTIFACT_NAME=ScreenTime-debug" >> "$GITHUB_ENV"
+          fi
       - name: Test and build
+        env:
+          SCREENTIME_KEYSTORE_PASSWORD: ${{ secrets.SCREENTIME_KEYSTORE_PASSWORD }}
         run: gradle --no-daemon testDebugUnitTest assembleDebug
+      - name: Delete temporary signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/screentime-personal.p12"
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: ScreenTime-debug
+          name: ${{ env.ARTIFACT_NAME }}
           path: app/build/outputs/apk/debug/app-debug.apk

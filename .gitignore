@@ -35,3 +35,7 @@ activity-data/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Personal signing files
+*.p12
+*.pfx

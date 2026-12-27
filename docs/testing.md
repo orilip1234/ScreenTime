@@ -9,7 +9,7 @@ Run `gradle testDebugUnitTest assembleDebug` with the Android SDK available. Wit
 
 ```sh
 mkdir -p /tmp/screentime-tests
-javac -d /tmp/screentime-tests app/src/main/java/com/screentime/app/{DomainParser,WebsiteSampler,ActivityTotals}.java tests/Smoke.java
+javac -d /tmp/screentime-tests app/src/main/java/com/screentime/app/{DomainParser,WebsiteSampler,ActivityTotals,ChromeCoverage}.java tests/Smoke.java
 java -cp /tmp/screentime-tests Smoke
 ```
 
@@ -22,3 +22,9 @@ java -cp /tmp/screentime-tests Smoke
 - Restart the application and check that website data and category settings survive.
 - Verify date filters around local midnight and daylight-saving time.
 - Configure Firebase, sign in, sync, and confirm rules prevent access by a different UID. Check repeated sync and offline failure behavior.
+
+## Version 0.2.0 checks
+- Confirm installed app names and icons match the phone, including apps absent from any predefined list.
+- Open Chrome from Activity; confirm website list and search, and compare observed website time with Chrome time.
+- Test unavailable app usage, zero observed websites, and mismatched source durations without double-counting.
+- Confirm the fixed header remains visible after navigation, category changes, and scrolling.

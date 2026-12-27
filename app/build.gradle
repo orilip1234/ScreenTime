@@ -15,8 +15,23 @@ android {
         applicationId 'com.screentime.app'
         minSdk 29
         targetSdk 35
-        versionCode 1
-        versionName '0.1.0'
+        versionCode 2
+        versionName '0.2.0'
+    }
+    def personalKeyPath = System.getenv('SCREENTIME_KEYSTORE_PATH')
+    def personalKeyPassword = System.getenv('SCREENTIME_KEYSTORE_PASSWORD')
+    if (personalKeyPath && personalKeyPassword) {
+        signingConfigs {
+            personal {
+                storeFile file(personalKeyPath)
+                storePassword personalKeyPassword
+                keyAlias 'screentime'
+                keyPassword personalKeyPassword
+            }
+        }
+        buildTypes {
+            debug { signingConfig signingConfigs.personal }
+        }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

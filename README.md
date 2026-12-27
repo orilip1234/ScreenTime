@@ -2,13 +2,15 @@
 
 A personal Android app for observing foreground app activity and website usage, then classifying that time as productive, neutral, or unproductive.
 
-## Version 0.1.0
+## Version 0.2.0
 
 - Today, seven-day and thirty-day app activity views based on Android usage events.
 - Optional Chrome domain tracking with approximate, observed-only durations and local SQLite storage.
-- Ranked daily/period activity and editable productive, neutral, unproductive and unclassified categories.
+- Ranked app activity with actual Android application names and icons, searchable app and website lists, and editable productive, neutral, unproductive and unclassified categories.
+- Chrome is an expandable app-level entry; its website detail shows observed website time and unattributed Chrome time rather than adding both to the device total.
+- When Android can no longer resolve a package, keep its last known label; otherwise display the original package identifier.
 - Optional Firebase email/password sign-in and manual sync of today's observed totals.
-- No real activity records or Firebase configuration in this repository.
+- No real activity records or Firebase configuration in this repository. Package visibility is used to resolve display names and icons for observed apps only; no installed-app inventory is uploaded.
 
 ### Limitations
 
