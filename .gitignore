@@ -1,0 +1,37 @@
+# Android / Gradle
+.gradle/
+.kotlin/
+**/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing and secrets
+*.jks
+*.keystore
+keystore.properties
+key.properties
+.env
+.env.*
+!.env.example
+**/google-services.json
+**/*serviceAccount*.json
+**/*service-account*.json
+**/firebase-adminsdk*.json
+
+# Personal data and local exports
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+exports/
+activity-data/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

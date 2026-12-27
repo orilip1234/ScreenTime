@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/days/{date} {
+      allow read, delete: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.date == date
+        && request.resource.data.keys().hasOnly(['date', 'timezone', 'fromMs', 'toMs', 'coverage', 'apps', 'websites', 'updatedAt'])
+        && request.resource.data.apps is list
+        && request.resource.data.websites is list
+        && request.resource.data.fromMs is int
+        && request.resource.data.toMs is int
+        && request.resource.data.toMs >= request.resource.data.fromMs;
+    }
+  }
+}

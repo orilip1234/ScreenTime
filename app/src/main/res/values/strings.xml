@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">ScreenTime</string>
+    <string name="tracker_name">ScreenTime website tracking</string>
+    <string name="tracker_description">Optional personal tracking of visible Chrome website domains and time. Does not store full URLs, searches, page text, form contents or passwords. Pause this feature in ScreenTime or disable this service in Android settings.</string>
+</resources>
